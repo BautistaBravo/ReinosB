@@ -149,4 +149,4 @@ func check_battle_end():
 		GameManager.return_to_overworld()
 	elif players_alive == 0:
 		print("Defeat!")
-		GameManager.return_to_overworld() # Or game over screen
+		GameManager.show_game_over_screen()

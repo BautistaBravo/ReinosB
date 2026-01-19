@@ -7,6 +7,7 @@ var current_map_path: String = "res://src/data/maps/map_01.json"
 const MAIN_MENU_SCENE = "res://src/scenes/main_menu/MainMenu.tscn"
 const OVERWORLD_SCENE = "res://src/scenes/overworld/Overworld.tscn"
 const COMBAT_SCENE = "res://src/scenes/combat/Combat.tscn"
+const GAME_OVER_SCENE = "res://src/scenes/ui/GameOver.tscn"
 
 func _ready():
 	pass
@@ -31,6 +32,12 @@ func return_to_overworld():
 	current_enemy_party.clear()
 	TimeManager.set_time_scale(1.0)
 	get_tree().change_scene_to_file(OVERWORLD_SCENE)
+
+func show_game_over_screen():
+	get_tree().change_scene_to_file(GAME_OVER_SCENE)
+
+func return_to_main_menu():
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
 func save_game():
 	var save_data = {
