@@ -14,11 +14,13 @@ func _ready():
 
 	# Create a mock party for the entity
 	if party.is_empty():
-		var leader = CharacterData.new(entity_name, 50, 8, 15, 2, true)
+		# Determine race based on entity name map or default
+		var race = "Goblin" if "Goblin" in entity_name else "Orc"
+		var leader = CharacterData.new(entity_name, 50, 8, 15, 2, true, race)
 		party.append(leader)
 		if is_enemy:
 			# Maybe add a minion
-			party.append(CharacterData.new("Minion", 30, 6, 10, 1, true))
+			party.append(CharacterData.new("Minion", 30, 6, 10, 1, true, "Goblin"))
 
 func _on_mouse_entered():
 	get_tree().call_group("overworld_ui", "show_tooltip", self)

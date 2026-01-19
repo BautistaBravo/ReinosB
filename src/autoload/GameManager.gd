@@ -14,8 +14,8 @@ func _ready():
 func start_new_game():
 	player_party.clear()
 	# Create default party
-	var hero = CharacterData.new("Hero", 120, 15, 20, 10, false)
-	var ally = CharacterData.new("Mage", 90, 12, 25, 5, false)
+	var hero = CharacterData.new("Hero", 120, 15, 20, 10, false, "Human")
+	var ally = CharacterData.new("Mage", 90, 12, 25, 5, false, "Elf")
 	player_party.append(hero)
 	player_party.append(ally)
 
