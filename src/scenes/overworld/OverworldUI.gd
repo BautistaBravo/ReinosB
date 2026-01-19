@@ -5,20 +5,28 @@ extends CanvasLayer
 @onready var party_panel = $PartyPanel
 @onready var party_label = $PartyPanel/Label
 @onready var time_label = $TimePanel/TimeLabel
+@onready var pause_menu = $PauseMenu
 
 func _ready():
 	add_to_group("overworld_ui")
 	tooltip_panel.visible = false
 	party_panel.visible = false
+	pause_menu.visible = false
 
 func _input(event):
-	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
-		toggle_party_menu()
+	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_TAB:
+			toggle_party_menu()
+		elif event.is_action("ui_cancel"): # Default ESC
+			toggle_pause_menu()
 
 func toggle_party_menu():
 	party_panel.visible = not party_panel.visible
 	if party_panel.visible:
 		update_party_stats()
+
+func toggle_pause_menu():
+	pause_menu.visible = not pause_menu.visible
 
 func update_party_stats():
 	var text = "Party Stats:\n"

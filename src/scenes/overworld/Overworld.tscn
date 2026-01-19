@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/scenes/overworld/Overworld.gd" id="1"]
 [ext_resource type="Script" path="res://src/scenes/overworld/OverworldPlayer.gd" id="2"]
 [ext_resource type="Script" path="res://src/scenes/overworld/OverworldUI.gd" id="4"]
+[ext_resource type="PackedScene" path="res://src/scenes/ui/PauseMenu.tscn" id="5"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(40, 40)
@@ -93,3 +94,6 @@ grow_vertical = 2
 text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("5")]
+visible = false

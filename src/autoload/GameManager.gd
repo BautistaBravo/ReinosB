@@ -32,7 +32,51 @@ func return_to_overworld():
 	TimeManager.set_time_scale(1.0)
 	get_tree().change_scene_to_file(OVERWORLD_SCENE)
 
+func save_game():
+	var save_data = {
+		"current_map_path": current_map_path,
+		"time_data": TimeManager.get_save_data(),
+		"player_party": []
+	}
+
+	for member in player_party:
+		save_data["player_party"].append(member.to_dictionary())
+
+	var file = FileAccess.open("user://savegame.json", FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify(save_data))
+		print("Game saved to user://savegame.json")
+	else:
+		printerr("Failed to save game")
+
 func load_game():
-	# Mock load implementation
-	print("Loading game...")
-	start_new_game()
+	if not FileAccess.file_exists("user://savegame.json"):
+		print("No save file found. Starting new game.")
+		start_new_game()
+		return
+
+	var file = FileAccess.open("user://savegame.json", FileAccess.READ)
+	var content = file.get_as_text()
+	var json = JSON.new()
+	var error = json.parse(content)
+
+	if error == OK:
+		var data = json.data
+		apply_save_data(data)
+	else:
+		printerr("JSON Parse Error: ", json.get_error_message())
+		start_new_game()
+
+func apply_save_data(data: Dictionary):
+	current_map_path = data.get("current_map_path", "res://src/data/maps/map_01.json")
+
+	if data.has("time_data"):
+		TimeManager.load_save_data(data["time_data"])
+
+	player_party.clear()
+	if data.has("player_party"):
+		for member_data in data["player_party"]:
+			player_party.append(CharacterData.from_dictionary(member_data))
+
+	TimeManager.set_time_scale(1.0)
+	get_tree().change_scene_to_file(OVERWORLD_SCENE)

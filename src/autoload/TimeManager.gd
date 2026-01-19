@@ -62,3 +62,13 @@ func get_formatted_time() -> String:
 
 func set_time_scale(scale: float):
 	current_time_scale = scale
+
+func get_save_data() -> Dictionary:
+	return {
+		"accumulated_seconds": accumulated_seconds,
+		"is_day": is_day
+	}
+
+func load_save_data(data: Dictionary):
+	accumulated_seconds = data.get("accumulated_seconds", 0.0)
+	is_day = data.get("is_day", true)
