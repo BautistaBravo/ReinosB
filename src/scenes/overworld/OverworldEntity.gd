@@ -1,0 +1,34 @@
+extends Area2D
+
+@export var entity_name: String = "Goblin"
+@export var is_enemy: bool = true
+var party: Array = []
+
+func _ready():
+	# Enable mouse detection
+	input_pickable = true
+
+	# Connect signals
+	mouse_entered.connect(_on_mouse_entered)
+	mouse_exited.connect(_on_mouse_exited)
+
+	# Create a mock party for the entity
+	if party.is_empty():
+		var leader = CharacterData.new(entity_name, 50, 8, 15, 2, true)
+		party.append(leader)
+		if is_enemy:
+			# Maybe add a minion
+			party.append(CharacterData.new("Minion", 30, 6, 10, 1, true))
+
+func _on_mouse_entered():
+	get_tree().call_group("overworld_ui", "show_tooltip", self)
+
+func _on_mouse_exited():
+	get_tree().call_group("overworld_ui", "hide_tooltip")
+
+func interact():
+	if is_enemy:
+		print("Starting combat with " + entity_name)
+		GameManager.start_combat(party)
+	else:
+		print("Hello traveler!")
