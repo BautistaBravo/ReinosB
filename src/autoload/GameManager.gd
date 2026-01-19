@@ -2,6 +2,7 @@ extends Node
 
 var player_party: Array = [] # Array[CharacterData]
 var current_enemy_party: Array = [] # Array[CharacterData]
+var current_map_path: String = "res://src/data/maps/map_01.json"
 
 const MAIN_MENU_SCENE = "res://src/scenes/main_menu/MainMenu.tscn"
 const OVERWORLD_SCENE = "res://src/scenes/overworld/Overworld.tscn"
