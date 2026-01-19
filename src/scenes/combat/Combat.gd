@@ -105,10 +105,11 @@ func perform_enemy_turn(enemy):
 func perform_attack(attacker):
 	ui_layer.visible = false
 	# Nearest enemy
-	var enemies = combatants.filter(func(x): return x.data.is_enemy and x.data.current_hp > 0)
 	var nearest = null
 	var min_dist = INF
-	for e in enemies:
+	for e in combatants:
+		if not e.data.is_enemy or e.data.current_hp <= 0:
+			continue
 		var d = attacker.position.distance_to(e.position)
 		if d < min_dist:
 			min_dist = d
