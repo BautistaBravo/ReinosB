@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var tooltip_panel = $TooltipPanel
 @onready var party_panel = $PartyPanel
 @onready var party_label = $PartyPanel/Label
+@onready var time_label = $TimePanel/TimeLabel
 
 func _ready():
 	add_to_group("overworld_ui")
@@ -42,3 +43,10 @@ func hide_tooltip():
 func _process(delta):
 	if tooltip_panel.visible:
 		tooltip_panel.position = get_viewport().get_mouse_position() + Vector2(15, 15)
+
+	update_time_ui()
+
+func update_time_ui():
+	var time_text = TimeManager.get_formatted_time()
+	var day_num = TimeManager.get_day_number()
+	time_label.text = "Day %d\n%s" % [day_num, time_text]

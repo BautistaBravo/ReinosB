@@ -19,14 +19,17 @@ func start_new_game():
 	player_party.append(hero)
 	player_party.append(ally)
 
+	TimeManager.set_time_scale(1.0)
 	get_tree().change_scene_to_file(OVERWORLD_SCENE)
 
 func start_combat(enemy_party: Array):
 	current_enemy_party = enemy_party
+	TimeManager.set_time_scale(0.5)
 	get_tree().change_scene_to_file(COMBAT_SCENE)
 
 func return_to_overworld():
 	current_enemy_party.clear()
+	TimeManager.set_time_scale(1.0)
 	get_tree().change_scene_to_file(OVERWORLD_SCENE)
 
 func load_game():
